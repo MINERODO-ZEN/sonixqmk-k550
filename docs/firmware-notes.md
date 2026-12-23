@@ -30,6 +30,7 @@ Extracted image: `firmware/stock/k550rgb1-v0110-2021-reset-rc4000.bin`
 - HID report descriptor at `0x8926` / `0x8978` (`05 01 09 06 A1 01 …`), vendor
   collection at `0x8A70` (`06 00 FF 09 01 …`), UTF‑16 strings `SONiX`,
   `USB DEVICE`, `DEMO`.
+- USB device descriptor at `0x8914`: `VID 0C45`, `PID 5204`, **bcdDevice `0x0110`**.
 - Tail marker `55 55 AA AA` at end of flash.
 
 ### 2019/2020 package (V0115, 11K09A)
@@ -44,6 +45,10 @@ Extracted image: `firmware/stock/k550rgb1-v0110-2021-reset-rc4000.bin`
    - `firmware/stock/k550rgb1-v0115-2019-vs11k09a-rc4000.bin`
    - SHA-256 `04555fc43fcd9ad842caac5bc824b3c80e1ba054332a67264997eea48997eb17`
    - Vector table: SP `0x20000F30`, reset `0x00000439`.
+   - USB device descriptor at `0x882E`: `VID 0C45`, `PID 5204`, **bcdDevice `0x0115`**.
+   - **This matches the connected keyboard**: Windows reports
+     `USB\VID_0C45&PID_5204&REV_0115`, so `V0115` is the exact stock firmware
+     currently on the device (best recovery image).
    - Contains `Settings/FWFiles/SN8_USB_MCU_MAIN.SN8` (SN8F22E88B ISP-support
      blob) and `Settings/UISettings.ini`.
 2. `update firmware.exe` (3 288 576 bytes, 2022-03-23) — different tool.
@@ -69,6 +74,17 @@ Dragonize's HidServ notes — to be confirmed against 0x5204 hardware).
 - ARMv6-M Thumb code; vector table at 0x0000.
 - Contains USB HID report descriptors (keyboard + vendor collection) and
   vendor strings.
+- USB descriptors in `V0115` (offsets differ from V0110):
+  - Device descriptor `0x882E`: `0C45:5204`, bcdDevice `0115`.
+  - Interface 0 (`MI_00`): boot keyboard, report descriptor length `0x4F`
+    (8-byte modifier bitmap, reserved, 5 LED output bits, 6-key input,
+    64-byte feature array).
+  - Interface 1 (`MI_01`): HID report descriptor length `0x71` (around
+    `0x8892`): keyboard bitmap (Report ID 1), system control (ID 2), consumer
+    control (ID 3), vendor-defined page `0xFF1C` usage `0x92` (ID 4,
+    63-byte output + 63-byte input).
+  - Strings `SONiX` / `USB DEVICE` / `DEMO` (the vendor demo string appears
+    unchanged in production builds).
 - End-of-flash magic `55 55 AA AA` (likely FMC/code option/option bytes or
   vendor marker).
 - Images differ between V0115 and V0110 (both fit full 64 KB and share SP).

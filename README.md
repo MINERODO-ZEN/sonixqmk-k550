@@ -36,9 +36,10 @@ See [docs/hardware-notes.md](docs/hardware-notes.md) and
 
 - [x] Identify keyboard revision and USB platform (`0C45:5204`, SN32F248/248B family).
 - [x] Obtain official stock firmware images (V0115 2019 and V0110 2021 builds) + hashes.
+- [x] Match running firmware: device `bcdDevice 0115` = `V0115` stock image (exact recovery image).
 - [x] Inspect stock firmware: ARM Cortex-M0 vector table, HID report descriptors,
       vendor collection present.
-- [ ] Confirm exact MCU suffix (`VS11K09A` vs `VS11K09A-1`) and pin count.
+- [ ] Confirm exact MCU suffix (`VS11K09A` vs `VS11K09A-1`) and pin count (optional; both supported).
 - [ ] Map switch matrix rows/columns to SN32 GPIO pins (needs multimeter continuity traces).
 - [ ] Map RGB matrix wiring/order and G-key/media/encoder connections.
 - [ ] Create SonixQMK keyboard port.
