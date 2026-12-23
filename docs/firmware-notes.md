@@ -69,6 +69,40 @@ other EVision v1 keyboards, e.g. K550/K580). Host config protocol:
 `03` config, `05`/`06` lighting, `07`/`08` key table, `09`/`0A` macros (from
 Dragonize's HidServ notes — to be confirmed against 0x5204 hardware).
 
+## Static analysis results (Ghidra headless + capstone)
+
+Image V0110 (`k550rgb1-v0110-2021-reset-rc4000.bin` is the primary Ghidra
+target; tables verified in V0115 too):
+
+- Vector table at 0x0000: SP `0x20000F30`, reset `0x479` (V0110) / `0x439`
+  (V0115). Entry points created manually for Thumb mode (`TMode=1`).
+- `main` at `0x158`; init calls `0x428`, `0x440`, `0xb24` (USB), `0x4614`
+  (RGB/matrix IO init), `0x20bc`, `0x8120`, `0x7c70`, `0x2d78` (first matrix
+  scan). Main loop at `0x2a2`..`0x328` calls `0x2cb2`, `0x7246`, `0x79c0`,
+  `0x6b4`, `0x1882`, `0x19b4`, `0x1958`, `0x4f4`, `0x3864`.
+- SysTick handler `0x7c86` calls `0x4b30`, which (among PWM/LED updates) calls
+  `0x2d78` to refresh the switch matrix scan into RAM `0x200001A8`.
+- Key matrix scanner `0x2d78`: idle all 21 columns high; per column, call
+  `0x46c8(col)` to drive that column low, precharge rows, switch rows to
+  inputs, delay, read 8 row bits (low = pressed) into 21-byte buffer.
+- `0x46c8` is a jump-table (21 cases) mapping column index 0..20 to GPIO pins
+  P0.0–P0.7, P0.14–P0.15, P1.0–P1.4, P1.10–P1.15.
+- `0x2cb2` copies raw scan buffer (`0x200001A8`) into stable state
+  (`0x200001BD`) and calls `0x2a8c` when the flag at `0x20000154` bit0 is set;
+  `0x2a8c` is the key-event processor (21 columns × 8 rows) using the three
+  keymap tables.
+- Keymap tables:
+  - V0110: main `0x8B5F` (126×3), extra `0x8CD9` (28×3), special `0x8B17`
+    (24×3), Fn lookup `0x8AF7` (32 bytes).
+  - V0115 (device): main `0x8A78`, extra `0x8BF2`, special `0x8A30`, lookup
+    `0x8A10`.
+  - See `firmware/tools/decode_keymap.py` and generated
+    `firmware/tools/k550-v0115-keymap.json`.
+- `0x3864`: volume encoder handler; reads P3.8/P3.9, emits consumer 0xE9/0xEA.
+- RGB-related functions: `0x4614` / `0x45a4` (idle/IO config for 21 columns +
+  RGB row pins), `0x4b30` (SysTick PWM refresh), `0x79c0` + `0x7884` + `0x792a`
+  (software PWM on P3.4–P3.7).
+
 ## Initial static analysis of the 64 KB stock firmware
 
 - ARMv6-M Thumb code; vector table at 0x0000.

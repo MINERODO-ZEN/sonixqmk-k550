@@ -87,6 +87,91 @@ switch matrix, 3 indicator pins, and the SN32F2xx internal PWM RGB matrix
 - UI keys (mode/brightness/LR profile)
 - Custom 64 KB stock firmware build (`V0115` / `V0110`) and 0x5204 PID.
 
+## Switch matrix (decoded from stock firmware V0115/V0110)
+
+Static analysis of the stock firmware (see `docs/firmware-notes.md` and
+`firmware/tools/decode_keymap.py`) gives the complete switch matrix:
+
+- **21 columns × 8 rows** (154 possible positions; rows 6–7 only exist on
+  columns 7–20).
+- Stock scan routine `0x2d78` drives one column low at a time and reads 8 row
+  bits (low = pressed). Column drive helper `0x46c8(channel)` maps channel
+  0..20 to these GPIO pins:
+
+| Channel | Pin | QMK name | | Channel | Pin | QMK name |
+|---:|---|---|---|---:|---|---|
+| 0 | P0.0 | A0 | | 11 | P1.1 | B1 |
+| 1 | P0.1 | A1 | | 12 | P1.2 | B2 |
+| 2 | P0.2 | A2 | | 13 | P1.3 | B3 |
+| 3 | P0.3 | A3 | | 14 | P1.4 | B4 |
+| 4 | P0.4 | A4 | | 15 | P1.10 | B10 |
+| 5 | P0.5 | A5 | | 16 | P1.11 | B11 |
+| 6 | P0.6 | A6 | | 17 | P1.12 | B12 |
+| 7 | P0.7 | A7 | | 18 | P1.13 | B13 |
+| 8 | P0.14 | A14 | | 19 | P1.14 | B14 |
+| 9 | P0.15 | A15 | | 20 | P1.15 | B15 |
+| 10 | P1.0 | B0 | | | | |
+
+Row bit order (bit 0 → row 0 … bit 7 → row 7):
+
+| Row | Pin | QMK name |
+|---:|---|---|
+| 0 | P3.15 | D15 |
+| 1 | P3.14 | D14 |
+| 2 | P3.13 | D13 |
+| 3 | P3.12 | D12 |
+| 4 | P3.11 | D11 |
+| 5 | P3.10 | D10 |
+| 6 | P0.8 | A8 |
+| 7 | P0.9 | A9 |
+
+So for QMK: `MATRIX_COLS 21`, `MATRIX_ROWS 8`, rows
+`["D15","D14","D13","D12","D11","D10","A8","A9"]`, cols
+`["A0","A1","A2","A3","A4","A5","A6","A7","A14","A15","B0","B1","B2","B3","B4","B10","B11","B12","B13","B14","B15"]`.
+
+Scan polarity: columns are idle high, selected low; rows are read (low =
+pressed; rows are briefly precharged high as outputs, then switched to inputs
+with 5-loop delay). Fits QMK `ROW2COL` + `MATRIX_UNSELECT_DRIVE_HIGH` (same as
+K556/K582); verify diode orientation on hardware.
+
+### Logical keymap tables (from firmware)
+
+`firmware/tools/decode_keymap.py` decodes the stock tables (V0115 is the
+firmware actually running on the device):
+
+- Main table: 21 × 6 entries × 3 bytes, linear index `col * 6 + row`.
+- Extra table: 14 × 2 entries × 3 bytes for rows 6–7, cols 7–20, index
+  `(col - 7) * 2 + (row - 6)`.
+- Entry format: type `02`, subtype `02` → HID keyboard usage (byte 2);
+  type `02`, subtype `01` → modifier bitmask; type `03` → 16-bit consumer
+  usage (little-endian); type `05` → vendor special action (lighting/profile
+  keys); type `06` → G-key/REC action code; `02 00 00` → disabled.
+- V0115 grid highlights:
+  - G1–G12 occupy extra rows 6–7, columns 7–12 (G1–G6 on row 6, G7–G12 on
+    row 7; code order 0x12–0x1D).
+  - REC is at row 6, col 19 (code 0x11).
+  - Consumer keys: calculator, browser home, play/pause, stop, prev, next,
+    mute (x2) on rows 6–7, cols 16–20.
+  - Special lighting/profile functions on rows 6–7, cols 13–15 and 16.
+- Note: V0110 and V0115 tables differ slightly in how a few keys around
+  columns 12/13/14 are wired; **use V0115 for this device**.
+
+## Other GPIO findings (draft, from firmware)
+
+- **Volume wheel**: quadrature encoder read on P3.8 / P3.9 in function `0x3864`;
+  emits consumer usages 0xE9 (Volume Up) and 0xEA (Volume Down).
+- **RGB row drive hypothesis**: stock functions `0x4614`, `0x45a4`, `0x79c0`,
+  `0x7884`, `0x792a` configure 21 extra outputs:
+  P1.6, P1.7, P2.0, P2.1, P2.3, P2.6, P2.7, P2.10–P2.15, P3.0–P3.7
+  (7 RGB rows × 3 channels?), with P3.4–P3.7 driven by software PWM.
+  Not yet verified or ordered; likely `SN32F2XX_RGB_MATRIX_ROW_PINS` list.
+  Columns are shared with the 21 switch columns as in SonixQMK's
+  `sn32f240b_shared_matrix` driver.
+- Unused/unclear pins: P0.10–P0.13, P3.8/P3.9 are encoder, P3.10–P3.15 and
+  P0.8/P0.9 are matrix rows. Lock-indicator LEDs / extra buttons TBD.
+- 5 test pads J1–J5 near MCU: likely SWD (SWDIO P3.5, SWCLK P3.6, RESET P3.7,
+  VDD, GND). Confirm with multimeter when available.
+
 ## Open questions for hardware pass (when multimeter is available)
 
 1. Exact MCU suffix/pin count: VS11K09A vs VS11K09A-1 (both supported;

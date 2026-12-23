@@ -1,0 +1,1026 @@
+{
+  "image": "firmware\\stock\\k550rgb1-v0115-2019-vs11k09a-rc4000.bin",
+  "matrix": [
+    [
+      {
+        "kind": "key",
+        "usage": 41,
+        "name": "ESC"
+      },
+      {
+        "kind": "key",
+        "usage": 58,
+        "name": "F1"
+      },
+      {
+        "kind": "key",
+        "usage": 59,
+        "name": "F2"
+      },
+      {
+        "kind": "key",
+        "usage": 60,
+        "name": "F3"
+      },
+      {
+        "kind": "key",
+        "usage": 61,
+        "name": "F4"
+      },
+      {
+        "kind": "key",
+        "usage": 62,
+        "name": "F5"
+      },
+      {
+        "kind": "key",
+        "usage": 63,
+        "name": "F6"
+      },
+      {
+        "kind": "key",
+        "usage": 64,
+        "name": "F7"
+      },
+      {
+        "kind": "key",
+        "usage": 65,
+        "name": "F8"
+      },
+      {
+        "kind": "key",
+        "usage": 66,
+        "name": "F9"
+      },
+      {
+        "kind": "key",
+        "usage": 67,
+        "name": "F10"
+      },
+      {
+        "kind": "key",
+        "usage": 68,
+        "name": "F11"
+      },
+      {
+        "kind": "key",
+        "usage": 69,
+        "name": "F12"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 70,
+        "name": "PSCR"
+      },
+      {
+        "kind": "key",
+        "usage": 71,
+        "name": "SCRL"
+      },
+      {
+        "kind": "key",
+        "usage": 72,
+        "name": "PAUS"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "key",
+        "usage": 53,
+        "name": "GRV"
+      },
+      {
+        "kind": "key",
+        "usage": 30,
+        "name": "1"
+      },
+      {
+        "kind": "key",
+        "usage": 31,
+        "name": "2"
+      },
+      {
+        "kind": "key",
+        "usage": 32,
+        "name": "3"
+      },
+      {
+        "kind": "key",
+        "usage": 33,
+        "name": "4"
+      },
+      {
+        "kind": "key",
+        "usage": 34,
+        "name": "5"
+      },
+      {
+        "kind": "key",
+        "usage": 35,
+        "name": "6"
+      },
+      {
+        "kind": "key",
+        "usage": 36,
+        "name": "7"
+      },
+      {
+        "kind": "key",
+        "usage": 37,
+        "name": "8"
+      },
+      {
+        "kind": "key",
+        "usage": 38,
+        "name": "9"
+      },
+      {
+        "kind": "key",
+        "usage": 39,
+        "name": "0"
+      },
+      {
+        "kind": "key",
+        "usage": 45,
+        "name": "MINS"
+      },
+      {
+        "kind": "key",
+        "usage": 46,
+        "name": "EQL"
+      },
+      {
+        "kind": "key",
+        "usage": 42,
+        "name": "BSPC"
+      },
+      {
+        "kind": "key",
+        "usage": 73,
+        "name": "INS"
+      },
+      {
+        "kind": "key",
+        "usage": 74,
+        "name": "HOME"
+      },
+      {
+        "kind": "key",
+        "usage": 75,
+        "name": "PGUP"
+      },
+      {
+        "kind": "key",
+        "usage": 83,
+        "name": "NLCK"
+      },
+      {
+        "kind": "key",
+        "usage": 84,
+        "name": "PSLS"
+      },
+      {
+        "kind": "key",
+        "usage": 85,
+        "name": "PAST"
+      },
+      {
+        "kind": "key",
+        "usage": 86,
+        "name": "PMNS"
+      }
+    ],
+    [
+      {
+        "kind": "key",
+        "usage": 43,
+        "name": "TAB"
+      },
+      {
+        "kind": "key",
+        "usage": 20,
+        "name": "Q"
+      },
+      {
+        "kind": "key",
+        "usage": 26,
+        "name": "W"
+      },
+      {
+        "kind": "key",
+        "usage": 8,
+        "name": "E"
+      },
+      {
+        "kind": "key",
+        "usage": 21,
+        "name": "R"
+      },
+      {
+        "kind": "key",
+        "usage": 23,
+        "name": "T"
+      },
+      {
+        "kind": "key",
+        "usage": 28,
+        "name": "Y"
+      },
+      {
+        "kind": "key",
+        "usage": 24,
+        "name": "U"
+      },
+      {
+        "kind": "key",
+        "usage": 12,
+        "name": "I"
+      },
+      {
+        "kind": "key",
+        "usage": 18,
+        "name": "O"
+      },
+      {
+        "kind": "key",
+        "usage": 19,
+        "name": "P"
+      },
+      {
+        "kind": "key",
+        "usage": 47,
+        "name": "LBRC"
+      },
+      {
+        "kind": "key",
+        "usage": 48,
+        "name": "RBRC"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 76,
+        "name": "DEL"
+      },
+      {
+        "kind": "key",
+        "usage": 77,
+        "name": "END"
+      },
+      {
+        "kind": "key",
+        "usage": 78,
+        "name": "PGDN"
+      },
+      {
+        "kind": "key",
+        "usage": 95,
+        "name": "P7"
+      },
+      {
+        "kind": "key",
+        "usage": 96,
+        "name": "P8"
+      },
+      {
+        "kind": "key",
+        "usage": 97,
+        "name": "P9"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "key",
+        "usage": 57,
+        "name": "CAPS"
+      },
+      {
+        "kind": "key",
+        "usage": 4,
+        "name": "A"
+      },
+      {
+        "kind": "key",
+        "usage": 22,
+        "name": "S"
+      },
+      {
+        "kind": "key",
+        "usage": 7,
+        "name": "D"
+      },
+      {
+        "kind": "key",
+        "usage": 9,
+        "name": "F"
+      },
+      {
+        "kind": "key",
+        "usage": 10,
+        "name": "G"
+      },
+      {
+        "kind": "key",
+        "usage": 11,
+        "name": "H"
+      },
+      {
+        "kind": "key",
+        "usage": 13,
+        "name": "J"
+      },
+      {
+        "kind": "key",
+        "usage": 14,
+        "name": "K"
+      },
+      {
+        "kind": "key",
+        "usage": 15,
+        "name": "L"
+      },
+      {
+        "kind": "key",
+        "usage": 51,
+        "name": "SCLN"
+      },
+      {
+        "kind": "key",
+        "usage": 52,
+        "name": "QUOT"
+      },
+      {
+        "kind": "key",
+        "usage": 49,
+        "name": "BSLS"
+      },
+      {
+        "kind": "key",
+        "usage": 40,
+        "name": "ENTER"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 92,
+        "name": "P4"
+      },
+      {
+        "kind": "key",
+        "usage": 93,
+        "name": "P5"
+      },
+      {
+        "kind": "key",
+        "usage": 94,
+        "name": "P6"
+      },
+      {
+        "kind": "key",
+        "usage": 87,
+        "name": "PPLS"
+      }
+    ],
+    [
+      {
+        "kind": "modifier",
+        "mask": 2,
+        "name": "LSFT"
+      },
+      {
+        "kind": "key",
+        "usage": 100,
+        "name": "APP"
+      },
+      {
+        "kind": "key",
+        "usage": 29,
+        "name": "Z"
+      },
+      {
+        "kind": "key",
+        "usage": 27,
+        "name": "X"
+      },
+      {
+        "kind": "key",
+        "usage": 6,
+        "name": "C"
+      },
+      {
+        "kind": "key",
+        "usage": 25,
+        "name": "V"
+      },
+      {
+        "kind": "key",
+        "usage": 5,
+        "name": "B"
+      },
+      {
+        "kind": "key",
+        "usage": 17,
+        "name": "N"
+      },
+      {
+        "kind": "key",
+        "usage": 16,
+        "name": "M"
+      },
+      {
+        "kind": "key",
+        "usage": 54,
+        "name": "COMM"
+      },
+      {
+        "kind": "key",
+        "usage": 55,
+        "name": "DOT"
+      },
+      {
+        "kind": "key",
+        "usage": 56,
+        "name": "SLSH"
+      },
+      {
+        "kind": "modifier",
+        "mask": 32,
+        "name": "RSFT"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 82,
+        "name": "UP"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 89,
+        "name": "P1"
+      },
+      {
+        "kind": "key",
+        "usage": 90,
+        "name": "P2"
+      },
+      {
+        "kind": "key",
+        "usage": 91,
+        "name": "P3"
+      },
+      {
+        "kind": "key",
+        "usage": 88,
+        "name": "PENT"
+      }
+    ],
+    [
+      {
+        "kind": "modifier",
+        "mask": 1,
+        "name": "LCTL"
+      },
+      {
+        "kind": "modifier",
+        "mask": 8,
+        "name": "LGUI"
+      },
+      {
+        "kind": "modifier",
+        "mask": 4,
+        "name": "LALT"
+      },
+      {
+        "kind": "key",
+        "usage": 44,
+        "name": "SPACE"
+      },
+      {
+        "kind": "modifier",
+        "mask": 64,
+        "name": "RALT"
+      },
+      {
+        "kind": "special",
+        "code": 2,
+        "name": "SPECIAL_02"
+      },
+      {
+        "kind": "key",
+        "usage": 101,
+        "name": "PWR"
+      },
+      {
+        "kind": "modifier",
+        "mask": 128,
+        "name": "RGUI"
+      },
+      {
+        "kind": "modifier",
+        "mask": 16,
+        "name": "RCTL"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 80,
+        "name": "LEFT"
+      },
+      {
+        "kind": "key",
+        "usage": 81,
+        "name": "DOWN"
+      },
+      {
+        "kind": "key",
+        "usage": 79,
+        "name": "RGHT"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "key",
+        "usage": 98,
+        "name": "P0"
+      },
+      {
+        "kind": "key",
+        "usage": 99,
+        "name": "PDOT"
+      },
+      {
+        "kind": "empty",
+        "raw": [
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "gkey",
+        "code": 18,
+        "name": "G1"
+      },
+      {
+        "kind": "gkey",
+        "code": 19,
+        "name": "G2"
+      },
+      {
+        "kind": "gkey",
+        "code": 20,
+        "name": "G3"
+      },
+      {
+        "kind": "gkey",
+        "code": 21,
+        "name": "G4"
+      },
+      {
+        "kind": "gkey",
+        "code": 22,
+        "name": "G5"
+      },
+      {
+        "kind": "gkey",
+        "code": 23,
+        "name": "G6"
+      },
+      {
+        "kind": "special",
+        "code": 30,
+        "name": "SPECIAL_1E"
+      },
+      {
+        "kind": "special",
+        "code": 31,
+        "name": "SPECIAL_1F"
+      },
+      {
+        "kind": "special",
+        "code": 32,
+        "name": "SPECIAL_20"
+      },
+      {
+        "kind": "special",
+        "code": 4,
+        "name": "SPECIAL_04"
+      },
+      {
+        "kind": "consumer",
+        "usage": 402,
+        "name": "CALCULATOR"
+      },
+      {
+        "kind": "consumer",
+        "usage": 394,
+        "name": "BROWSER_HOME"
+      },
+      {
+        "kind": "gkey",
+        "code": 17,
+        "name": "REC"
+      },
+      {
+        "kind": "consumer",
+        "usage": 226,
+        "name": "MEDIA_MUTE"
+      }
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "kind": "gkey",
+        "code": 24,
+        "name": "G7"
+      },
+      {
+        "kind": "gkey",
+        "code": 25,
+        "name": "G8"
+      },
+      {
+        "kind": "gkey",
+        "code": 26,
+        "name": "G9"
+      },
+      {
+        "kind": "gkey",
+        "code": 27,
+        "name": "G10"
+      },
+      {
+        "kind": "gkey",
+        "code": 28,
+        "name": "G11"
+      },
+      {
+        "kind": "gkey",
+        "code": 29,
+        "name": "G12"
+      },
+      {
+        "kind": "special",
+        "code": 33,
+        "name": "SPECIAL_21"
+      },
+      {
+        "kind": "special",
+        "code": 15,
+        "name": "SPECIAL_0F"
+      },
+      {
+        "kind": "special",
+        "code": 34,
+        "name": "SPECIAL_22"
+      },
+      {
+        "kind": "consumer",
+        "usage": 205,
+        "name": "MEDIA_PLAY_PAUSE"
+      },
+      {
+        "kind": "consumer",
+        "usage": 183,
+        "name": "MEDIA_STOP"
+      },
+      {
+        "kind": "consumer",
+        "usage": 182,
+        "name": "MEDIA_PREV"
+      },
+      {
+        "kind": "consumer",
+        "usage": 181,
+        "name": "MEDIA_NEXT"
+      },
+      {
+        "kind": "consumer",
+        "usage": 226,
+        "name": "MEDIA_MUTE"
+      }
+    ]
+  ],
+  "special": [
+    {
+      "kind": "consumer",
+      "usage": 387,
+      "name": "CONSUMER_0183"
+    },
+    {
+      "kind": "consumer",
+      "usage": 234,
+      "name": "CONSUMER_00EA"
+    },
+    {
+      "kind": "consumer",
+      "usage": 233,
+      "name": "CONSUMER_00E9"
+    },
+    {
+      "kind": "consumer",
+      "usage": 226,
+      "name": "MEDIA_MUTE"
+    },
+    {
+      "kind": "consumer",
+      "usage": 183,
+      "name": "MEDIA_STOP"
+    },
+    {
+      "kind": "consumer",
+      "usage": 182,
+      "name": "MEDIA_PREV"
+    },
+    {
+      "kind": "consumer",
+      "usage": 205,
+      "name": "MEDIA_PLAY_PAUSE"
+    },
+    {
+      "kind": "consumer",
+      "usage": 181,
+      "name": "MEDIA_NEXT"
+    },
+    {
+      "kind": "consumer",
+      "usage": 394,
+      "name": "BROWSER_HOME"
+    },
+    {
+      "kind": "consumer",
+      "usage": 547,
+      "name": "CONSUMER_0223"
+    },
+    {
+      "kind": "consumer",
+      "usage": 402,
+      "name": "CALCULATOR"
+    },
+    {
+      "kind": "consumer",
+      "usage": 545,
+      "name": "CONSUMER_0221"
+    },
+    {
+      "kind": "special",
+      "code": 4,
+      "name": "SPECIAL_04"
+    },
+    {
+      "kind": "special",
+      "code": 8,
+      "name": "SPECIAL_08"
+    },
+    {
+      "kind": "special",
+      "code": 9,
+      "name": "SPECIAL_09"
+    },
+    {
+      "kind": "special",
+      "code": 10,
+      "name": "SPECIAL_0A"
+    },
+    {
+      "kind": "special",
+      "code": 11,
+      "name": "SPECIAL_0B"
+    },
+    {
+      "kind": "special",
+      "code": 12,
+      "name": "SPECIAL_0C"
+    },
+    {
+      "kind": "special",
+      "code": 13,
+      "name": "SPECIAL_0D"
+    },
+    {
+      "kind": "special",
+      "code": 14,
+      "name": "SPECIAL_0E"
+    },
+    {
+      "kind": "special",
+      "code": 15,
+      "name": "SPECIAL_0F"
+    },
+    {
+      "kind": "consumer",
+      "usage": 547,
+      "name": "CONSUMER_0223"
+    },
+    {
+      "kind": "consumer",
+      "usage": 545,
+      "name": "CONSUMER_0221"
+    },
+    {
+      "kind": "consumer",
+      "usage": 387,
+      "name": "CONSUMER_0183"
+    }
+  ],
+  "fn_lookup": [
+    0,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    11,
+    0,
+    255,
+    255,
+    73,
+    67,
+    101,
+    89,
+    255,
+    96,
+    90,
+    84,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+  ],
+  "raw": {
+    "main": "02022902023502022b02023902010202010102023a02021e02021402020402026402010802023b02021f02021a02021602021d02010402023c02022002020802020702021b02022c02023d02022102021502020902020602014002023e02022202021702020a02021905020202023f02022302021c02020b02020502026502024002022402021802020d02021102018002024102022502020c02020e02021002011002024202022602021202020f02023602000002024302022702021302023302023702000002024402022d02022f02023402023802000002024502022e02023002023102012002000002000002022a02000002022802000002000002024602024902024c02000002000002025002024702024a02024d02000002025202025102024802024b02024e02000002000002024f02000002025302025f02025c02025902000002000002025402026002025d02025a02026202000002025502026102025e02025b020263020000020256020000020257020258020000",
+    "extra": "061212061818061313061919061414061a1a061515061b1b061616061c1c061717061d1d051e1e052121051f1f050f0f05202005222205040403cd0003920103b700038a0103b60006111103b50003e20003e200",
+    "special": "03830103ea0003e90003e20003b70003b60003cd0003b500038a01032302039201032102050400050800050900050a00050b00050c00050d00050e00050f00032302032102038301"
+  }
+}

@@ -39,11 +39,13 @@ See [docs/hardware-notes.md](docs/hardware-notes.md) and
 - [x] Match running firmware: device `bcdDevice 0115` = `V0115` stock image (exact recovery image).
 - [x] Inspect stock firmware: ARM Cortex-M0 vector table, HID report descriptors,
       vendor collection present.
+- [x] Decode switch matrix from stock firmware: 8 rows × 21 columns, GPIO pins,
+      full V0115 key table (G1–G12, REC, media, special keys).
 - [ ] Confirm exact MCU suffix (`VS11K09A` vs `VS11K09A-1`) and pin count (optional; both supported).
-- [ ] Map switch matrix rows/columns to SN32 GPIO pins (needs multimeter continuity traces).
-- [ ] Map RGB matrix wiring/order and G-key/media/encoder connections.
-- [ ] Create SonixQMK keyboard port.
-- [ ] Build and flash a test firmware; verify recovery via bootloader/SWD.
+- [ ] Verify switch matrix pins/diode direction on hardware (multimeter) and
+      RGB row pin ordering / LED layout.
+- [ ] Create SonixQMK keyboard port (`qmk/redragon/k550` draft) and build.
+- [ ] Flash and test; verify recovery.
 
 ## Safety / backup notes
 
