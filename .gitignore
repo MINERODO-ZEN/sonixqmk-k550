@@ -1,0 +1,11 @@
+# dependencies / extracted resources
+__pycache__/
+*.pyc
+extracted/
+.pylib/
+*.log
+
+# local working copies of upstream trees (kept outside version control)
+external/
+build/
+*.bin.tmp
