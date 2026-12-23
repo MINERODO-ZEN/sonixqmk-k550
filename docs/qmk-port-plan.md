@@ -7,7 +7,7 @@ first flash before trusting.
 
 ## Known hardware facts
 
-- MCU: EVision VS11K09A / VS11K09A-1 = Sonix SN32F248 / SN32F248B (LQFP64,
+- MCU: EVision VS11K09A = Sonix **SN32F248 (non-B, SN32F240/230 series)** (LQFP64,
   64 KB flash, 8 KB RAM, Cortex-M0).
 - USB: `VID 0x0C45`, `PID 0x5204`, stock bcdDevice 0x0115 (firmware V0115).
 - Keyboard: 131 keys — 104 main + 12 G keys + 15 extra dedicated/lighting/
@@ -25,9 +25,9 @@ first flash before trusting.
 
 - Likely `"diode_direction": "ROW2COL"` (firmware drives columns low, reads
   rows with pull-ups; `MATRIX_UNSELECT_DRIVE_HIGH`). Verify diode orientation.
-- `development_board`: `sn32f240b_shared_matrix` (same as K556/K582, which use
-  `SN32F248B`). `SN32F248` vs `SN32F248B`: both listed under supported MCUs by
-  SonixQMK docs; final target is decided by the exact chip/revision.
+- QMK target: **`"processor": "SN32F248F"`, `"bootloader": "sn32-dfu"`**
+  (non-B SN32F240 family, not `sn32f240b_shared_matrix`). The draft currently
+  compiles to a 29,048-byte `.bin` with RGB disabled (not flashed yet).
 - Encoder: P3.8/P3.9 (quadrature A/B; firmware emits consumer Volume Up/Down).
   Push switch pin TBD (probably in extra table / remaining GPIO).
 
@@ -97,15 +97,29 @@ keys 131). Keep as TODO until LED mapping is extracted.
 
 ## Build / flash checklist (later)
 
-1. Verify MCU marking (`VS11K09A` vs `VS11K09A-1`) if possible; both should
-   work with `sn32f240b_shared_matrix` but confirm in QMK build.
-2. Verify 8×21 matrix with QMK matrix tester (or a temporary debug firmware
-   printing pressed coordinates) and fix row/col order or diode direction.
-3. Extract / verify RGB pin order and layout; enable `rgb_matrix`.
+1. Verify J1–J5 / matrix pins on hardware; fix row/col order or diode direction
+   if needed.
+2. Flash matrix-only draft with a hardware recovery path ready (SWD pads /
+   BOOT pin P2.2) and verify all keys with a matrix tester.
+3. Extract / verify RGB pin order and layout; add non-B timer PWM support
+   (21 PWM channels across CT16B0–2 / CT32B0–2) or software PWM.
 4. Add encoder; verify volume wheel direction.
 5. Map G1–G12 to F13–F24 in default keymap; keep stock media/special keys.
 6. Keep V0115 execution image and the official **Redragon K550RGB-1 Reset.exe**
    for recovery; J1–J5 pads for SWD backup (optional).
+
+### Local build environment notes
+
+- Cloned `SonixQMK/qmk_firmware` (`sn32_develop`) into `external/qmk_firmware`
+  (git-ignored) with submodules `lib/chibios`, `lib/chibios-contrib`, `lib/printf`,
+  `lib/lufa`.
+- QMK CLI `qmk git-submodule --sync` fails on Windows (`KeyError: ''`), so run
+  `make redragon/k550:default SKIP_GIT=1 ...` directly instead of `qmk compile`.
+- A Python venv with `requirements.txt` + `qmk` is used; created `python3.exe`
+  copy in venv `Scripts/` so Makefile's `python3 -c` calls work.
+- Built successfully with devkitARM `arm-none-eabi-gcc 16.1.0` and
+  `TOOLCHAIN_LDFLAGS="-Wl,--no-wchar-size-warning"` (devkitARM lacks
+  newlib-nano). Output: 29,048 bytes `.bin` (matrix-only, RGB off).
 
 ## Safety notes
 

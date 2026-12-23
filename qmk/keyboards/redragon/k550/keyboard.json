@@ -20,7 +20,8 @@
         "rgb_matrix": false
     },
     "debounce": 5,
-    "development_board": "sn32f240b_shared_matrix",
+    "processor": "SN32F248F",
+    "bootloader": "sn32-dfu",
     "diode_direction": "ROW2COL",
     "matrix_pins": {
         "cols": [

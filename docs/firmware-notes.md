@@ -150,5 +150,8 @@ and continuity tests.
   Tool; detects `SN32F24xB`).
 - SonixQMK tools: `SonixFlasher` / `SonixQMK Toolbox` (SN32 ROM DFU
   bootloader; bootloader cannot be deleted on SN32 except 260 series).
-- Hardware debug/backup: J1–J5 pads likely SWD; can dump flash with ST-Link +
-  `sonix_dumper` (SWDIO/SWCLK/RESET/GND/VDD on pins 55/56/57/64/63 or 33).
+- Hardware debug/backup: J1–J5 pads likely SWD (VDD pin 55, VSS pin 56, SWDIO
+  pin 57/P0.9, SWCLK pin 58/P0.8, RESET pin 59/P3.10 on non-B VS11K09A);
+  FLASH pins can also be dumped via SWD with ST-Link + `sonix_dumper`.
+- QMK draft: generated port compiles for `SN32F248F` (non-B) to a 29,048-byte
+  matrix-only `.bin` with RGB disabled; not flashed or hardware-tested yet.

@@ -29,34 +29,44 @@ Composite device with two interfaces:
 
 - Package marking visible: `VS11K0…`; a white factory ink dot (not removable
   with alcohol) covers/blocks the trailing characters.
-- USB `0C45:5204` is the EVision/Sonix v1 platform, matching EVision
-  `VS11K09A` / `VS11K09A-1` = Sonix `SN32F248` / `SN32F248B`.
-- The newer `VS11K033A` variant in the 2022 package enumerates on the `320F`
-  platform (updater resources target `320F:5000` / `320F:503E`), so this unit is
-  the SN32F248/248B branch.
-- Package is LQFP64 (expected 16 pins per side; confirm visually).
+- USB `0C45:5204` + firmware V0115 + the stock firmware's GPIO usage identify
+  the MCU as the **older EVision VS11K09A = Sonix SN32F248 (non-B, SN32F240/230
+  series)**, LQFP64, ARM Cortex-M0, 64 KB flash, 8 KB SRAM.
+- Key evidence: the stock scan code uses **P3.15–P3.10 and P0.8/P0.9** as the
+  8 matrix rows. Those pins only exist together on the non-B VS11K09A / SN32F248
+  LQFP64 pinout (P3.12–P3.15 are HXTAL/LXTAL pins, P0.8=P0.8/SWCLK,
+  P0.9=SWDIO, P3.10=RESET). The newer `VS11K09A-1` = SN32F248B has a completely
+  different pinout and no `P3.12–P3.15`; the `VS11K033A` variant in the 2022
+  package targets the `320F` platform. So the suffix after `VS11K0` is `9A`
+  (non-`-1`), not `33A`.
+- Package is LQFP64 (16 pins per side; confirm visually).
 - No other ICs found on the controller side of the PCB.
 
-### SN32F248B / VS11K09A-1 pin reference (LQFP64)
+### SN32F248 / VS11K09A pin reference (LQFP64, non-B)
 
-From EVision VS11K09A-1 datasheet (SonixQMK database):
+From EVision VS11K09A datasheet (SonixQMK database):
 
-- Pin 1: P2.0 / PWM08B / AIN0 (pin-1 marker)
-- Pin 3: BOOT / PWM10B / P2.2 / AIN2
-- Pin 55: P3.5 / SWDIO
-- Pin 56: P3.6 / SWCLK
-- Pin 57: P3.7 / RESET
-- Pin 58: P3.8 / CLKOUT
-- Pin 60: DN, Pin 61: DP
-- Pin 62: VREG33, Pin 63: VDD, Pin 64: VSS
-- Pin 16: VDDIO1, Pin 33: VDD
-- Boot ROM: 3 KB at `0x1FFF0000`; 64 KB user flash at `0x00000000`
+- Pin 1: P2.0/AIN0 (pin-1 marker)
+- Pin 3: P2.2/AIN2 (BOOT)
+- Pins 1–16 left side: P2.0, P2.1, P2.2(BOOT), P2.3, P2.4, P2.14, P2.15, P2.5,
+  P2.6, P2.7, P2.8, P2.9, P2.10, AVSS, AVDD, VDD3/VLCD3
+- Pins 17–32 bottom side: P0.0–P0.7, P0.14, P0.15, P1.0, P1.1, P1.2, P1.3, P1.4, P1.5
+- Pins 33–48 right side: VDD12, P1.10, P1.11, P1.12, P1.13, P1.14, P1.15,
+  P3.0, P3.1, P1.6, P1.7, P3.2, P3.3, P3.4, P3.5, P3.6
+- Pins 49–64 top side (right→left): P3.7, P3.8, P3.9, DP, DN, VREG33, VDD, VSS,
+  **P0.9/SWDIO (57), P0.8/SWCLK (58), P3.10/RESET (59), P3.11 (60), P3.12 (61),
+  P3.13 (62), P3.14 (63), P3.15 (64)**
+- Boot ROM: 4 KB; 64 KB user flash at `0x00000000`; RAM 8 KB at `0x20000000`.
 - Built-in full-speed USB, SWD, ISP via ROM bootloader.
+- Top-side pins 55–59 are VDD, VSS, SWDIO, SWCLK, RESET — likely the J1–J5
+  factory programming pads (confirm by continuity; pins 57–59 are also matrix
+  rows 7/6/5).
 
 ## Board observations (from user inspection)
 
 - 5 test pads near controller, labeled **J1–J5**. Likely factory
-  programming/SWD header (SWDIO/SWCLK/RESET + VDD/GND; confirm by continuity).
+  programming/SWD header (VDD/GND + SWDIO P0.9 / SWCLK P0.8 / RESET P3.10;
+  confirm by continuity).
 - USB cable enters board near controller.
 - Three ribbon cables / sub-assemblies:
   1. lighting sub-assembly,
@@ -64,27 +74,24 @@ From EVision VS11K09A-1 datasheet (SonixQMK database):
   3. USB pass-through wiring.
 - USB pass-through is **not** a hub chip: the cable has two USB-A plugs (one
   keyboard, one pass-through) that merge and land at the same board point.
-- No other ICs visible on controller side. LED drive may be direct from the
-  SN32F248/248B PWM/GPIO pins (as in SonixQMK's `sn32f240b_shared_matrix` on
-  K556/K582), or there may be devices on the reverse side / lighting board —
-  check.
+- No other ICs visible on controller side. LED drive is direct from the
+  SN32F248 timer/PWM/GPIO pins or devices on the reverse side / lighting board
+  — check.
 
 ## Differences vs SonixQMK reference boards (K556 / K582)
 
-SonixQMK already supports SN32F248B full-size boards:
+SonixQMK's current in-tree Redragon full-size references (K556 TKL, K582
+full-size) target the **newer SN32F248B** (`sn32f240b_shared_matrix`,
+`0x0C45:0x50D4` etc.), so they are useful for structure only — our K550RGB-1 is
+the **older SN32F248 non-B**. K556/K582 use a 6-row × 21-column switch matrix
+and the SN32F2xx PWM RGB matrix. K550 differences to solve:
 
-- K556 (TKL, 106 LEDs, RGB, `0x0C45:0x50E4`)
-- K582 (full-size, 104 LEDs, RGB, `0x0C45:0x50D4`)
-
-Both use `development_board: sn32f240b_shared_matrix`, a 6-row × 21-column
-switch matrix, 3 indicator pins, and the SN32F2xx internal PWM RGB matrix
-(`SN32F2XX_RGB_MATRIX_ROW_PINS`). K550 differences to solve:
-
-- 12 extra G keys + media keys (likely more switch-matrix columns/rows or a
-  dedicated scan scheme; on a daughter board via ribbon)
-- 24/27 extra RGB LEDs (advertised 131 keys, per-key RGB)
-- Volume wheel / rotary encoder
-- UI keys (mode/brightness/LR profile)
+- 8-row × 21-column switch matrix with non-B pin mapping (decoded below)
+- 12 extra G keys + REC + 7 lighting keys + 8 consumer keys (rows 6–7, cols 7–20)
+- 7 RGB rows × 21 columns (131/132 LEDs, per-key RGB) using the non-B timers
+  (CT16B0–2, CT32B0–2 / 21 PWM channels) — driver needs adaptation vs B's
+  dedicated 24-ch PWM block
+- Volume wheel / rotary encoder on P3.8/P3.9
 - Custom 64 KB stock firmware build (`V0115` / `V0110`) and 0x5204 PID.
 
 ## Switch matrix (decoded from stock firmware V0115/V0110)
@@ -164,24 +171,25 @@ firmware actually running on the device):
   `0x7884`, `0x792a` configure 21 extra outputs:
   P1.6, P1.7, P2.0, P2.1, P2.3, P2.6, P2.7, P2.10–P2.15, P3.0–P3.7
   (7 RGB rows × 3 channels?), with P3.4–P3.7 driven by software PWM.
-  Not yet verified or ordered; likely `SN32F2XX_RGB_MATRIX_ROW_PINS` list.
-  Columns are shared with the 21 switch columns as in SonixQMK's
-  `sn32f240b_shared_matrix` driver.
+  Not yet verified or ordered. On the non-B SN32F248 the hardware PWM outputs
+  come from the six general-purpose timers (CT16B0–2 / CT32B0–2, 21 PWMs), not
+  the SN32F240B's dedicated 24-ch PWM block, so the QMK `sn32f2xx` shared-matrix
+  driver will need non-B timer support or software PWM.
 - Unused/unclear pins: P0.10–P0.13, P3.8/P3.9 are encoder, P3.10–P3.15 and
   P0.8/P0.9 are matrix rows. Lock-indicator LEDs / extra buttons TBD.
-- 5 test pads J1–J5 near MCU: likely SWD (SWDIO P3.5, SWCLK P3.6, RESET P3.7,
-  VDD, GND). Confirm with multimeter when available.
+- 5 test pads J1–J5 near MCU: likely programming header on P0.9 (SWDIO),
+  P0.8 (SWCLK), P3.10 (RESET), VDD, GND — top-side pins 55–59. Confirm with
+  multimeter.
 
 ## Open questions for hardware pass (when multimeter is available)
 
-1. Exact MCU suffix/pin count: VS11K09A vs VS11K09A-1 (both supported;
-   useful to confirm).
-2. Continuity from J1–J5 to MCU pins / GND / VDD / RESET / BOOT.
-3. Reverse side of PCB / lighting board ICs and markings.
-4. Switch matrix row/column nets to MCU pins; diode orientation.
-5. RGB LED chain/row-column geometry vs MCU pins (SN32F248B has PWM outputs).
-6. Encoder (volume wheel) pins and media/G-key matrix connections.
-7. Lock LED indicator pins.
-8. BOOT pad / BOOT button / boot-key combo if any (official SONiX ISP enters
-   bootloader via `CheckBootLoadID` / `boot_PID 7687` over USB; hold‑key combo
-   may exist).
+1. J1–J5 continuity mapping to MCU pins 55–59 (VDD, VSS, SWDIO, SWCLK, RESET)
+   and optional pin count confirmation (16 per side).
+2. Reverse side of PCB / lighting board ICs and markings.
+3. Switch matrix row/column nets vs decoded pins; diode orientation.
+4. RGB LED chain/row-column geometry vs MCU pins.
+5. Encoder (volume wheel) pins and any push switch.
+6. Lock LED indicator pins.
+7. BOOT pad / BOOT button / boot-key combo if any (P2.2 = pin 3; official
+   SONiX ISP enters bootloader via `CheckBootLoadID` / `boot_PID 7687` over USB;
+   hold-key combo may exist).

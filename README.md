@@ -17,7 +17,7 @@ matrix can be driven by QMK/OpenRGB.
 | USB ID | `VID_0C45&PID_5204` (`USB\VID_0C45&PID_5204&REV_0115`) |
 | USB interfaces | Composite: `MI_00` (keyboard) + `MI_01` (HID keyboard / system / consumer / vendor-defined collection) |
 | MCU (visible marking) | `VS11K0…` (white ink dot blocks suffix) |
-| MCU (identified from USB ID + stock firmware) | EVision `VS11K09A` or `VS11K09A-1` = Sonix `SN32F248` / `SN32F248B`, ARM Cortex-M0, 64 KB flash, 8 KB RAM, LQFP64 |
+| MCU (identified) | EVision `VS11K09A` = Sonix `SN32F248` (non-B, SN32F240/230 series), ARM Cortex-M0, 64 KB flash, 8 KB RAM, LQFP64 |
 
 See [docs/hardware-notes.md](docs/hardware-notes.md) and
 [docs/firmware-notes.md](docs/firmware-notes.md).
@@ -34,24 +34,25 @@ See [docs/hardware-notes.md](docs/hardware-notes.md) and
 
 ## Current status
 
-- [x] Identify keyboard revision and USB platform (`0C45:5204`, SN32F248/248B family).
+- [x] Identify MCU: older EVision VS11K09A = Sonix SN32F248 (non-B, LQFP64) —
+      confirmed by stock firmware row pins P3.12–P3.15/P0.8/P0.9 and USB ID.
 - [x] Obtain official stock firmware images (V0115 2019 and V0110 2021 builds) + hashes.
 - [x] Match running firmware: device `bcdDevice 0115` = `V0115` stock image (exact recovery image).
 - [x] Inspect stock firmware: ARM Cortex-M0 vector table, HID report descriptors,
       vendor collection present.
 - [x] Decode switch matrix from stock firmware: 8 rows × 21 columns, GPIO pins,
       full V0115 key table (G1–G12, REC, media, special keys).
-- [ ] Confirm exact MCU suffix (`VS11K09A` vs `VS11K09A-1`) and pin count (optional; both supported).
-- [ ] Verify switch matrix pins/diode direction on hardware (multimeter) and
-      RGB row pin ordering / LED layout.
-- [ ] Create SonixQMK keyboard port (`qmk/redragon/k550` draft) and build.
+- [x] Draft QMK port compiles for `SN32F248F` (matrix-only bring-up; RGB disabled)
+      — built binary not yet flashed/tested on hardware.
+- [ ] Verify J1–J5 pads and switch matrix on hardware (multimeter).
+- [ ] RGB (non-B timer PWM) driver + LED layout, encoder, indicators.
 - [ ] Flash and test; verify recovery.
 
 ## Safety / backup notes
 
-Flashing custom firmware is done at your own risk. The SN32F248/248B has a
+Flashing custom firmware is done at your own risk. The SN32F248 has a
 factory ROM bootloader (cannot be erased) that can be entered via the `BOOT`
-pin, so keep access to the boot test point / J1–J5 pads. Before flashing
+pin (P2.2, pin 3), so keep access to the BOOT test point / J1–J5 pads. Before flashing
 anything, verify the stock recovery path and keep untouched copies of the
 images in `firmware/stock/`.
 
