@@ -64,9 +64,15 @@ From EVision VS11K09A datasheet (SonixQMK database):
 
 ## Board observations (from user inspection)
 
-- 5 test pads near controller, labeled **J1–J5**. Likely factory
-  programming/SWD header (VDD/GND + SWDIO P0.9 / SWCLK P0.8 / RESET P3.10;
-  confirm by continuity).
+- 5 test pads near controller, labeled **J1–J5** — measured by user:
+  - **J1 → pin 55 = VDD**
+  - **J2 → pin 56 = VSS / GND**
+  - **J3 → pin 61 = P3.12** (also switch-matrix row 3; not RESET)
+  - **J4 → pin 58 or 57** (P0.8/SWCLK or P0.9/SWDIO; order to confirm)
+  - **J5 → pin 57 or 58** (the other SWD line)
+  - So the pads expose VDD, GND, SWDIO, SWCLK and one matrix-row GPIO (P3.12);
+    there is no dedicated RESET pad among J1–J5. Pin 59 (P3.10/RESET) can be
+    probed directly or reset can be done by power-cycling.
 - USB cable enters board near controller.
 - Three ribbon cables / sub-assemblies:
   1. lighting sub-assembly,
@@ -183,10 +189,11 @@ firmware actually running on the device):
 
 ## Open questions for hardware pass (when multimeter is available)
 
-1. J1–J5 continuity mapping to MCU pins 55–59 (VDD, VSS, SWDIO, SWCLK, RESET)
-   and optional pin count confirmation (16 per side).
+1. Confirm J4/J5 order: pin 57 = P0.9/SWDIO (next to GND pin 56 on the left),
+   pin 58 = P0.8/SWCLK; pin 61 = P3.12 confirmed as J3.
 2. Reverse side of PCB / lighting board ICs and markings.
-3. Switch matrix row/column nets vs decoded pins; diode orientation.
+3. Switch matrix row/column nets vs decoded pins; diode orientation
+   (J3→P3.12 is already consistent with decoded row pin 3).
 4. RGB LED chain/row-column geometry vs MCU pins.
 5. Encoder (volume wheel) pins and any push switch.
 6. Lock LED indicator pins.
