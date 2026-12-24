@@ -6,7 +6,7 @@
 - Model: `K550RGB-1`
 - Category: `WIRED MECHANICAL GAMING KEYBOARD`
 - Rating: `5V === 400mA`
-- S/N: `RDK550RGB-121032501251`
+- S/N: `RDK550RGB-1210…` (2021 batch; remainder redacted for publication)
 - 131 keys: 104 main + 12 G keys + 15 extra media/dedicated keys (vendor count).
 
 ## USB enumeration (verified on Windows)
@@ -58,9 +58,8 @@ From EVision VS11K09A datasheet (SonixQMK database):
   P3.13 (62), P3.14 (63), P3.15 (64)**
 - Boot ROM: 4 KB; 64 KB user flash at `0x00000000`; RAM 8 KB at `0x20000000`.
 - Built-in full-speed USB, SWD, ISP via ROM bootloader.
-- Top-side pins 55–59 are VDD, VSS, SWDIO, SWCLK, RESET — likely the J1–J5
-  factory programming pads (confirm by continuity; pins 57–59 are also matrix
-  rows 7/6/5).
+- Top-side pins 55–59 are VDD, VSS, SWDIO, SWCLK, RESET; measured J-pad
+  mapping is below (J3 is P3.12, not RESET).
 
 ## Board observations (from user inspection)
 
@@ -200,3 +199,13 @@ firmware actually running on the device):
 7. BOOT pad / BOOT button / boot-key combo if any (P2.2 = pin 3; official
    SONiX ISP enters bootloader via `CheckBootLoadID` / `boot_PID 7687` over USB;
    hold-key combo may exist).
+
+## Final state (Dec 2026)
+
+The test unit was accidentally probed while powered (J pads), then stuck in a
+LED test-like state (Ctrl-row LEDs red, Shift-row green, other rows off, some
+daughterboard LEDs on, all lock LEDs on) with no USB enumeration. A power cycle
+did not clear it; shorting BOOT (pin 3) to GND to force the ROM bootloader was
+not successful (possibly unreliable contact). The board was retired and its
+switches harvested. **No custom firmware was ever flashed.** See README
+"Incident / final state" for the post-mortem and safe-probing lessons.

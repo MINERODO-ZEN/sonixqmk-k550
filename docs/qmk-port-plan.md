@@ -1,9 +1,12 @@
 # K550RGB-1 SonixQMK port — draft plan
 
-Status: early skeleton; **not yet built or flashed**. Hardware-derived data
-below comes from stock firmware V0115/V0110 static analysis (see
-`docs/hardware-notes.md`, `docs/firmware-notes.md`). Confirm with multimeter /
-first flash before trusting.
+Status: **unfinished / never flashed on hardware.** The draft port compiles
+(matrix-only, RGB disabled); the test keyboard was accidentally damaged during
+live probing before a flash/test could happen. Hardware-derived data below
+comes from stock firmware V0115/V0110 static analysis (see
+`docs/hardware-notes.md`, `docs/firmware-notes.md`). The matrix pins and J3
+pad were partially confirmed by multimeter; everything else needs hardware
+verification.
 
 ## Known hardware facts
 
@@ -95,10 +98,10 @@ keys 131). Keep as TODO until LED mapping is extracted.
 - Lock indicator pins TBD (stock firmware probably drives them; inspect GPIO
   writes in `0x20bc`/`0x8120`/other init functions or probe).
 
-## Build / flash checklist (later)
+## Build / flash checklist (for a future owner)
 
-1. Verify J1–J5 / matrix pins on hardware; fix row/col order or diode direction
-   if needed.
+1. Verify J1–J5 / matrix pins on hardware **unpowered**; fix row/col order or
+   diode direction if needed.
 2. Flash matrix-only draft with a hardware recovery path ready (SWD pads /
    BOOT pin P2.2) and verify all keys with a matrix tester.
 3. Extract / verify RGB pin order and layout; add non-B timer PWM support
@@ -107,6 +110,10 @@ keys 131). Keep as TODO until LED mapping is extracted.
 5. Map G1–G12 to F13–F24 in default keymap; keep stock media/special keys.
 6. Keep V0115 execution image and the official **Redragon K550RGB-1 Reset.exe**
    for recovery; J1–J5 pads for SWD backup (optional).
+
+**Note:** steps 1–6 were never completed — the original board died after an
+accidental live probe short (see README). The build notes below apply to the
+compiled-but-untested draft.
 
 ### Local build environment notes
 
